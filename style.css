@@ -1,0 +1,149 @@
+:root{
+  --page:#e9e4f2;
+  --ink:#23163a;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+  --page:#150d24;
+  --ink:#f3eefc
+}
+
+}
+
+:root[data-theme="dark"]{
+  --page:#150d24;
+  --ink:#f3eefc
+}
+
+html,body{
+  height:100%;
+  margin:0
+}
+
+body{
+  background:var(--page);
+  color:var(--ink);
+  font:15px system-ui,sans-serif;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  padding:8px;
+  box-sizing:border-box
+}
+
+h1{
+  font:28px "Bagel Fat One",system-ui,sans-serif;
+  margin:0
+}
+
+canvas{
+  flex:1;
+  min-height:0;
+  max-width:100%;
+  aspect-ratio:360/560;
+  touch-action:none;
+  border-radius:14px;
+  cursor:crosshair
+}
+
+button{
+  font:inherit;
+  padding:8px 20px;
+  border-radius:99px;
+  border:2px solid var(--ink);
+  background:none;
+  color:var(--ink);
+  cursor:pointer
+}
+
+
+h1 {
+  position: absolute;
+  left: -999px;                      /* title is drawn on the canvas */
+}
+
+.stage {
+  position: relative;
+  width: min(100%, calc((100vh - 100px) * 9 / 14));
+  aspect-ratio: 360 / 560;
+}
+
+.stage canvas {
+  width: 100%;
+  height: 100%;
+}
+
+#menu {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 14px;
+}
+
+#menu.play {
+  display: none;
+}
+
+#menu.title {
+  justify-content: flex-end;
+  padding-bottom: 12%;
+  animation: appear 0.5s 1.2s both;
+}
+
+#menu.how, #menu.levels, #menu.pause {
+  background: rgba(35, 22, 58, 0.92);
+}
+
+#menu p {
+  color: #fff;
+  max-width: 260px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+#menu button {
+  min-width: 190px;
+  background: #fff;
+  border-color: #23163a;
+  color: #23163a;
+}
+
+#menu button.big {
+  background: #d7263d;
+  color: #fff;
+  font-size: 22px;
+}
+
+#menu button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+}
+
+#menu.levels {
+  flex-flow: row wrap;
+  align-content: center;
+  padding: 0 20px;
+}
+
+#menu button.num {
+  min-width: 0;
+  width: 56px;
+  padding: 10px 0;
+}
