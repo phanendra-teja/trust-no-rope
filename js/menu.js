@@ -33,8 +33,15 @@ function show(name) {
     menu.append(
       button('Play', () => startLevel(0), 'big'),
       button('Levels', () => show('levels')),
-      button('How to play', () => show('how'))
+      button('How to play', () => show('how')),
+      button('My card', () => show('card'))
     );
+    const input = document.createElement('input');
+    input.placeholder = 'Your name';
+    input.maxLength = 12;
+    input.value = playerName;
+    input.oninput = () => write('tnr-name', playerName = input.value.trim());
+    menu.prepend(input);
   }
   if (name === 'how') {
     const help = document.createElement('p');
@@ -44,12 +51,25 @@ function show(name) {
   }
   if (name === 'levels') {
     levels.forEach((level, i) => {
-      const b = button(i + 1, () => startLevel(i), 'num');
+      if (i % 5 === 0) {
+        const heading = document.createElement('h2');
+        heading.textContent = WORLDS[i / 5].name;
+        heading.style.color = WORLDS[i / 5].back;
+        menu.append(heading);
+      }
+      const b = button(`${i + 1} ${'★'.repeat(best[i] || 0)}`, () => startLevel(i), 'num');
       b.title = level.name;
       b.disabled = i > unlocked;
       menu.append(b);
     });
     menu.append(button('Back', () => show('title')));
+  }
+  if (name === 'card') {
+    const copy = button('Copy result', async () => {
+      try { await navigator.clipboard.writeText(resultText()); copy.textContent = 'Copied'; }
+      catch { copy.textContent = 'Screenshot the card instead'; }
+    });
+    menu.append(copy, button('Back', () => show('title')));
   }
   if (name === 'pause') {
     menu.append(

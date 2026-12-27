@@ -14,9 +14,9 @@ function text(message, y, size, font = '"Bagel Fat One", system-ui') {
 }
 
 function drawBackground() {
-  g.fillStyle = '#f2b933';
+  g.fillStyle = world().back;
   g.fillRect(0, 0, WIDTH, HEIGHT);
-  g.fillStyle = '#eaae24';
+  g.fillStyle = world().stripe;
   for (let x = 0; x < WIDTH; x += 40) g.fillRect(x, 0, 20, HEIGHT);
 }
 
@@ -120,7 +120,7 @@ function drawMessages() {
   text(level.name, 30, 20);
   text(`Deaths: ${deaths}`, 50, 13, 'system-ui');
   text(level.tip, 550, 13, 'system-ui');
-  if (S.dead) text(level.taunt, 330, 24);
+  S.stars.forEach((star, i) => drawStar(20 + i * 24, 30, star.got ? '#fff' : 'rgba(35,22,58,.3)'));
   if (S.won && !S.finished) text('Fine. You win this one.', 330, 24);
   if (S.finished) {
     g.fillStyle = '#f2b933ee';
@@ -139,6 +139,9 @@ function draw(dt) {
   shake *= Math.pow(0.002, dt);
 
   drawBackground();
+  g.save();
+  if (S.flipped) { g.translate(WIDTH, 0); g.scale(-1, 1); }
+  for (const star of S.stars) if (!star.got) drawStar(star.x, star.y, '#fff');
   drawDoor(S.door);
   if (S.fake) drawDoor(S.fake, true);
   for (const [x, y] of S.pads || []) drawLine(x - 40, y + 14, x + 40, y + 14, TEAL);
@@ -157,8 +160,10 @@ function draw(dt) {
     g.fillStyle = light;
     g.fillRect(0, 0, WIDTH, HEIGHT);
   }
+  g.restore();
   drawSwipe();
   drawMessages();
+  drawDevil();
   g.restore();
 
   // fade in at the start of each attempt

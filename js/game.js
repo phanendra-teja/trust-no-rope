@@ -14,6 +14,7 @@ function loadLevel() {
     g: 900, flag: 0, free: false, dead: 0, won: 0,
     finished: false, wait: 0, age: 0, fake: null
   };
+  onLoad();
 }
 
 // Tune the feel here.
@@ -70,6 +71,7 @@ function useGadgets() {
 
 function win() {
   S.won = 1;
+  onWin();
   sfx.win();
   burst(S.p.x, S.p.y, 50, ['#fff', RED, TEAL, INK], 260);
 }
@@ -77,6 +79,7 @@ function win() {
 function die() {
   S.dead = 1;
   deaths++;
+  onDeath();
   sfx.die();
   shake = 12;
   const x = Math.max(8, Math.min(WIDTH - 8, S.p.x));
@@ -105,6 +108,7 @@ function update(dt) {
 
   moveBall(dt);
   useGadgets();
+  collectStars();
 
   const flagBefore = S.flag;
   const level = levels[levelIndex];

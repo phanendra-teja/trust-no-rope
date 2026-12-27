@@ -23,11 +23,23 @@ function cutRope(rope) {
   burst((rope.x + S.p.x) / 2, (rope.y + S.p.y) / 2, 10, ['#fff', RED], 160);
 }
 
+// Lets a near miss with a finger still count.
+function near(p, a, b) {
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1)));
+  return distance(p.x, p.y, a.x + dx * t, a.y + dy * t) < 9;
+}
+
 function checkCuts(from, to) {
   if (S.dead || S.won) return;
+  if (S.flipped) {
+    from = { x: WIDTH - from.x, y: from.y };
+    to = { x: WIDTH - to.x, y: to.y };
+  }
   const mirror = levels[levelIndex].mirror;
   for (const rope of S.ropes) {
-    if (rope.cut || !crosses(from, to, rope, S.p)) continue;
+    if (rope.cut || !(crosses(from, to, rope, S.p) || near(to, rope, S.p))) continue;
+    learnHabit(rope);
     const other = mirror && S.ropes.find(r => r !== rope && !r.cut);
     cutRope(other || rope);
     if (mirror) {                    // one cut per swipe
@@ -59,6 +71,7 @@ canvas.onpointerdown = event => {
   wakeAudio();
   if (screen !== 'play') return;
   if (S.finished) return show('title');
+  if (S.dead && S.wait > 0.25) return loadLevel();   // tap to retry
   swiping = true;
   swipe = [pointerPosition(event)];
   canvas.setPointerCapture(event.pointerId);

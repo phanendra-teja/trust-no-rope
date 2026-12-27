@@ -9,12 +9,15 @@ function loop(now) {
     saved += dt;
     while (saved >= TICK) {
       update(TICK);
+      if (!S.finished) playTime += TICK;
       stepRopes(TICK);
       saved -= TICK;
     }
     draw(dt);
   } else if (screen === 'pause') {
     draw(0);                         // frozen picture
+  } else if (screen === 'card') {
+    drawCard();
   } else {
     drawTitle(dt);
   }

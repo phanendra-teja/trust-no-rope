@@ -147,3 +147,9 @@ h1 {
   width: 56px;
   padding: 10px 0;
 }
+
+#menu input { font: inherit; width: 170px; padding: 8px; border-radius: 99px; border: 2px solid #23163a; text-align: center; }
+#menu h2 { width: 100%; margin: 0; font-size: 15px; text-align: center; }
+#menu.levels { gap: 6px; padding: 0 8px; }
+#menu.levels button.num { width: 62px; padding: 7px 0; font-size: 12px; }
+#menu.card { justify-content: flex-end; padding-bottom: 8%; }

@@ -50,3 +50,12 @@ levels.push(
       if (s.fake && distance(s.p.x, s.p.y, ...s.fake) < 38) s.dead = 1;
     } }
 );
+
+// Levels 2 and 13 were too easy, so they now have a saw as well.
+for (const i of [1, 12]) {
+  const original = levels[i].step;
+  levels[i].step = (s, dt) => {
+    original(s, dt);
+    s.saws = [[patrol(clock(s, dt), 100), 390]];
+  };
+}
